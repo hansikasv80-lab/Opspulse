@@ -2,7 +2,7 @@ import React from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 
-const API = 'http://127.0.0.1:8000/api';
+const API = `${import.meta.env.VITE_API_URL}/api`;
 const emptyDevice = { device_id:'', name:'', location:'' };
 const emptyRule = { name:'', event_type:'temperature', field:'temperature', operator:'gt', threshold:50, enabled:true };
 
@@ -36,7 +36,9 @@ export default function App() {
     let retry;
     let stopped = false;
     const connect = () => {
-      socket = new WebSocket('ws://127.0.0.1:8000/ws/operations/');
+      socket = new WebSocket(
+  `${import.meta.env.VITE_WS_URL}/ws/operations/`
+);
       socket.onopen = () => setConnection('Live');
       socket.onmessage = () => load();
       socket.onclose = () => { setConnection('Reconnecting'); if (!stopped) retry = setTimeout(connect, 2500); };
